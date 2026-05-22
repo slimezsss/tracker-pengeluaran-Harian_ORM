@@ -56,9 +56,10 @@ class PengeluaranController extends Controller
                          ->with('success', 'Pengeluaran berhasil ditambahkan.');
     }
 
-    // EDIT: form edit
-    public function edit(Pengeluaran $pengeluaran)
-    {
+   // EDIT: form edit
+   public function edit($id)
+   {
+        $pengeluaran = Pengeluaran::find($id); // Eloquent find()
         $kategoris = Kategori::all();
         return view('pengeluaran.edit', compact('pengeluaran', 'kategoris'));
     }
@@ -81,10 +82,11 @@ class PengeluaranController extends Controller
     }
 
     // hapus dari DB 
-    public function destroy(Pengeluaran $pengeluaran)
+    public function destroy($id)
     {
+        $pengeluaran = Pengeluaran::find($id); // Eloquent find()
         $pengeluaran->delete();
         return redirect()->route('pengeluaran.index')
-                         ->with('success', 'Pengeluaran berhasil dihapus.');
-    }
+                          ->with('success', 'Pengeluaran berhasil dihapus.');
+     }
 }
